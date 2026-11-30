@@ -28,16 +28,16 @@ jobs:
       run: |
         wget --quiet https://github.com/dathere/qsv/releases/download/29.0.0/qsv-29.0.0-x86_64-unknown-linux-musl.zip
         unzip -o qsv-29.0.0-x86_64-unknown-linux-musl.zip qsv
-        pwd >> $GITHUB_PATH
-    - name: Install poetry
-      run: |
-        curl -sSL https://install.python-poetry.org | python3 -
-        echo "$HOME/.poetry/bin" >> $GITHUB_PATH                         
+        chmod +x qsv
+        echo "$PWD" >> "$GITHUB_PATH"
+    - name: Install uv
+      uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0                   
     - name: Install dependencies && generate IDF data      
       env:
         Osmose_idf_auth: ${{ secrets.Osmose_idf_auth }}
       run: |
         cd ci && ./install.sh 
+        export QSV_SKIP_FORMAT_CHECK=1
         cd ..
         ./run_all.sh
     - name: Deploy

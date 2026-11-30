@@ -10,7 +10,7 @@ wget --quiet http://download.geofabrik.de/europe/france/ile-de-france-latest.osm
 ## extraction des infos de transport
 osmium tags-filter ile-de-france-latest.osm.pbf type=route_master type=route -o pt_data.osm.pbf
 cd ci/prism
-poetry run python prism/cli.py ../../pt_data.osm.pbf --outdir ../../data --config ../../init_osm/prism_config.json --loglevel=WARNING -csv 
+uv run python prism/cli.py ../../pt_data.osm.pbf --outdir ../../data --config ../../init_osm/prism_config.json --loglevel=WARNING -csv 
 
 ## dézip des fichiers
 unzip ../../data/as_csv.zip -d osm

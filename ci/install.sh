@@ -6,6 +6,6 @@ set -ev
 pip3 install xmltodict
 
 # install prism
-git clone --branch=add_tags https://github.com/Jungle-Bus/prism
+git clone https://github.com/Jungle-Bus/prism
 cd prism
-poetry install
+uv sync
